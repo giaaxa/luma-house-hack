@@ -10,6 +10,7 @@ interface ContentState {
   currentIdea: GeneratedIdea | null
   inspirationPostId: string | null
   setUserPosts: (posts: Post[]) => void
+  setScheduledPosts: (posts: ScheduledPost[]) => void
   addScheduledPost: (post: ScheduledPost) => void
   updateScheduledPost: (id: string, updates: Partial<ScheduledPost>) => void
   deleteScheduledPost: (id: string) => void
@@ -26,6 +27,7 @@ export const useContentStore = create<ContentState>()(
       currentIdea: null,
       inspirationPostId: null,
       setUserPosts: (posts) => set({ userPosts: posts }),
+      setScheduledPosts: (posts) => set({ scheduledPosts: posts }),
       addScheduledPost: (post) => set((state) => ({
         scheduledPosts: [...state.scheduledPosts, post]
       })),
